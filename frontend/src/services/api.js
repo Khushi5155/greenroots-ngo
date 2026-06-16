@@ -1,20 +1,18 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://greenroots-ngo.onrender.com/api',
+  baseURL: import.meta.env.VITE_API_URL,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Attach token to every request
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('gr_token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
-// Global response error handling
 api.interceptors.response.use(
   res => res,
   err => {
